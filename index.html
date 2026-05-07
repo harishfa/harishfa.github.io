@@ -1,10 +1,343 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <title>Website Saya</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harishfa | GitHub Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .repo-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        
+        /* Orbit Animation Styles */
+        .orbit-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .orbit-ring {
+            position: absolute;
+            border: 1px dashed rgba(59, 130, 246, 0.3);
+            border-radius: 50%;
+        }
+        .ring-1 { width: 220px; height: 220px; animation: rotate 20s linear infinite; }
+        .ring-2 { width: 300px; height: 300px; animation: rotate 30s linear infinite reverse; }
+        
+        .orbit-icon {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background: #1e293b;
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #60a5fa;
+            font-size: 18px;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Modal & UI Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes scaleUp { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .animate-fadeIn { animation: fadeIn 0.3s ease-out forwards; }
+        .animate-scaleUp { animation: scaleUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* Typing Effect Cursor */
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #60a5fa;
+            margin-left: 2px;
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
 </head>
-<body>
-  <h1>Hello World!</h1>
-  <p>Ini website pertama saya di GitHub Pages</p>
+<body class="min-h-screen">
+    <!-- Welcome Modal -->
+    <div id="welcome-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-6 animate-fadeIn">
+        <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
+        <div class="glass max-w-md w-full p-8 rounded-3xl relative z-10 text-center animate-scaleUp shadow-2xl">
+            <div class="mb-6 inline-flex items-center justify-center w-20 h-20 rounded-full bg-blue-500/10 text-blue-400 text-4xl">
+                <i class="fas fa-hand-wave animate-bounce">👋</i>
+            </div>
+            <h2 class="text-3xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
+                Halo Semua!
+            </h2>
+            <p class="text-slate-300 text-lg mb-6 leading-relaxed">
+                Selamat datang di portofolio digital saya. Saya senang Anda berkunjung!
+            </p>
+            <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-slate-700 to-transparent mb-6"></div>
+            <p class="text-slate-400 mb-8">
+                Jelajahi proyek dan karya saya yang diambil langsung dari GitHub.
+            </p>
+            <button id="close-modal" class="w-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold py-4 rounded-2xl transition shadow-lg shadow-blue-500/20 active:scale-95">
+                Mari Mulai!
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
+                HARISHFA
+            </a>
+            <div class="space-x-8">
+                <a href="#about" class="hover:text-blue-400 transition">Tentang</a>
+                <a href="#projects" class="hover:text-blue-400 transition">Proyek</a>
+                <a href="#contact" class="hover:text-blue-400 transition">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="pt-40 pb-20 px-6 flex flex-col items-center">
+        <div class="container mx-auto flex flex-col items-center text-center">
+            <!-- Orbiting Avatar -->
+            <div class="orbit-container mb-12">
+                <div class="orbit-ring ring-1">
+                    <div class="orbit-icon" style="top: 0; left: 50%; transform: translate(-50%, -50%);"><i class="fab fa-js"></i></div>
+                    <div class="orbit-icon" style="bottom: 0; left: 50%; transform: translate(-50%, 50%);"><i class="fab fa-python"></i></div>
+                </div>
+                <div class="orbit-ring ring-2">
+                    <div class="orbit-icon" style="top: 50%; right: 0; transform: translate(50%, -50%);"><i class="fab fa-react"></i></div>
+                    <div class="orbit-icon" style="top: 50%; left: 0; transform: translate(-50%, -50%);"><i class="fas fa-database"></i></div>
+                </div>
+                <div class="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-blue-500/50 shadow-2xl relative z-10">
+                    <img id="avatar" src="https://via.placeholder.com/300" alt="Profile Picture" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- Typing Job Title -->
+            <div class="mb-4 h-10">
+                <h2 id="typing-job" class="text-2xl md:text-3xl font-bold text-blue-400 inline"></h2><span class="cursor text-2xl md:text-3xl">|</span>
+            </div>
+
+            <p class="text-slate-300 text-lg md:text-xl max-w-3xl mb-12 leading-relaxed">
+                Fresh Graduate in Electrical Engineering (IT Concentration) — Universitas Diponegoro
+            </p>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl mb-12">
+                <div class="glass p-6 rounded-2xl">
+                    <p id="stats-projects" class="text-4xl font-bold text-blue-400 mb-2">0</p>
+                    <p class="text-slate-400 uppercase tracking-widest text-sm">Projects</p>
+                </div>
+                <div class="glass p-6 rounded-2xl border-blue-500/30">
+                    <p class="text-4xl font-bold text-blue-400 mb-2">28</p>
+                    <p class="text-slate-400 uppercase tracking-widest text-sm">Technical Skill</p>
+                </div>
+                <div class="glass p-6 rounded-2xl">
+                    <p class="text-4xl font-bold text-blue-400 mb-2">1</p>
+                    <p class="text-slate-400 uppercase tracking-widest text-sm">Years Experience</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap gap-4 justify-center">
+                <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-xl font-bold transition flex items-center gap-2 shadow-lg shadow-blue-500/30">
+                    <i class="fas fa-download"></i> Download CV
+                </a>
+                <a id="github-link" href="#" target="_blank" class="glass px-10 py-4 rounded-xl font-bold transition flex items-center gap-2 hover:bg-white/5">
+                    <i class="fab fa-github"></i> GitHub Profil
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-slate-900/30">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
+                <div class="text-center md:text-left">
+                    <h2 class="text-3xl font-bold mb-2">Proyek Terbaru</h2>
+                    <div class="h-1 w-20 bg-blue-500 rounded-full mx-auto md:mx-0"></div>
+                </div>
+                <a href="https://github.com/harishfa?tab=repositories" target="_blank" class="text-blue-400 hover:underline">Lihat Semua →</a>
+            </div>
+            
+            <div id="repos-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Skeleton Loading -->
+                <div class="glass p-6 rounded-2xl h-48 animate-pulse"></div>
+                <div class="glass p-6 rounded-2xl h-48 animate-pulse"></div>
+                <div class="glass p-6 rounded-2xl h-48 animate-pulse"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6">
+        <div class="container mx-auto max-w-4xl text-center">
+            <h2 class="text-3xl font-bold mb-8">Mari Terhubung</h2>
+            <div class="glass p-10 rounded-3xl">
+                <p class="text-slate-400 mb-10 text-lg">
+                    Tertarik untuk bekerja sama atau sekadar ingin menyapa? Hubungi saya melalui media sosial di bawah ini.
+                </p>
+                <div class="flex justify-center gap-10">
+                    <a id="twitter-link" href="#" target="_blank" class="text-4xl hover:text-blue-400 transition transform hover:scale-110"><i class="fab fa-twitter"></i></a>
+                    <a id="blog-link" href="#" target="_blank" class="text-4xl hover:text-emerald-400 transition transform hover:scale-110"><i class="fas fa-globe"></i></a>
+                    <a id="email-link" href="#" class="text-4xl hover:text-red-400 transition transform hover:scale-110"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-slate-500 border-t border-slate-800/50">
+        <p>&copy; 2026 Harishfa. Dibuat dengan <i class="fas fa-heart text-red-500 mx-1"></i> dan GitHub API.</p>
+    </footer>
+
+    <script>
+        const USERNAME = 'harishfa';
+        const JOBS = [
+            'Machine Learning Engineer',
+            'Data Scientist',
+            'Frontend Developer',
+            'Electrical Engineer'
+        ];
+
+        // Typing Effect Logic
+        let jobIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+        const typingSpeed = 100;
+        const deletingSpeed = 50;
+        const waitBeforeDelete = 2000;
+
+        function type() {
+            const currentJob = JOBS[jobIdx];
+            const typingElement = document.getElementById('typing-job');
+            
+            if (isDeleting) {
+                typingElement.textContent = currentJob.substring(0, charIdx - 1);
+                charIdx--;
+            } else {
+                typingElement.textContent = currentJob.substring(0, charIdx + 1);
+                charIdx++;
+            }
+
+            if (!isDeleting && charIdx === currentJob.length) {
+                isDeleting = true;
+                setTimeout(type, waitBeforeDelete);
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                jobIdx = (jobIdx + 1) % JOBS.length;
+                setTimeout(type, 500);
+            } else {
+                setTimeout(type, isDeleting ? deletingSpeed : typingSpeed);
+            }
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('welcome-modal');
+        const closeBtn = document.getElementById('close-modal');
+
+        closeBtn.addEventListener('click', () => {
+            modal.classList.add('opacity-0', 'transition-opacity', 'duration-300', 'pointer-events-none');
+            setTimeout(() => {
+                modal.remove();
+            }, 300);
+        });
+
+        async function fetchGitHubData() {
+            try {
+                // Fetch Profile
+                const profileRes = await fetch(`https://api.github.com/users/${USERNAME}`);
+                const profile = await profileRes.json();
+
+                // Update Profile UI
+                document.getElementById('avatar').src = profile.avatar_url;
+                document.getElementById('stats-projects').textContent = profile.public_repos;
+                document.getElementById('github-link').href = profile.html_url;
+
+                if (profile.twitter_username) {
+                    document.getElementById('twitter-link').href = `https://twitter.com/${profile.twitter_username}`;
+                } else {
+                    document.getElementById('twitter-link').classList.add('hidden');
+                }
+
+                if (profile.blog) {
+                    document.getElementById('blog-link').href = profile.blog.startsWith('http') ? profile.blog : `https://${profile.blog}`;
+                } else {
+                    document.getElementById('blog-link').classList.add('hidden');
+                }
+
+                if (profile.email) {
+                    document.getElementById('email-link').href = `mailto:${profile.email}`;
+                } else {
+                    document.getElementById('email-link').classList.add('hidden');
+                }
+
+                // Fetch Repos
+                const reposRes = await fetch(`https://api.github.com/users/${USERNAME}/repos?sort=updated&per_page=6`);
+                const repos = await reposRes.json();
+
+                const reposContainer = document.getElementById('repos-container');
+                reposContainer.innerHTML = '';
+
+                repos.forEach(repo => {
+                    const card = `
+                        <div class="glass p-6 rounded-2xl repo-card flex flex-col justify-between h-full">
+                            <div>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <i class="fas fa-book text-blue-400"></i>
+                                    <h3 class="font-bold text-lg truncate">${repo.name}</h3>
+                                </div>
+                                <p class="text-slate-400 text-sm line-clamp-2 mb-4">
+                                    ${repo.description || 'Tidak ada deskripsi.'}
+                                </p>
+                            </div>
+                            <div class="flex justify-between items-center mt-4">
+                                <div class="flex gap-4 text-xs text-slate-500">
+                                    <span><i class="fas fa-star text-yellow-500 mr-1"></i> ${repo.stargazers_count}</span>
+                                    <span><i class="fas fa-code-branch text-blue-500 mr-1"></i> ${repo.forks_count}</span>
+                                    ${repo.language ? `<span><i class="fas fa-circle text-emerald-500 mr-1 text-[8px]"></i> ${repo.language}</span>` : ''}
+                                </div>
+                                <a href="${repo.html_url}" target="_blank" class="text-blue-400 hover:text-blue-300 transition">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    reposContainer.innerHTML += card;
+                });
+
+            } catch (error) {
+                console.error('Error fetching data:', error);
+            }
+        }
+
+        // Initialize
+        fetchGitHubData();
+        type();
+    </script>
 </body>
 </html>
