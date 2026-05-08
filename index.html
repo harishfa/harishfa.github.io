@@ -1,23 +1,50 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harishfa | GitHub Portfolio</title>
+    <title>Harishfa | Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --glass-bg: rgba(30, 41, 59, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --card-bg: rgba(30, 41, 59, 0.6);
+            --text-muted: #94a3b8;
+            --name-gradient: linear-gradient(to right, #ffffff, #60a5fa, #94a3b8);
+        }
+
+        .light-mode {
+            --bg-color: #f8fafc;
+            --text-color: #0f172a;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(15, 23, 42, 0.12);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-muted: #334155;
+            --name-gradient: linear-gradient(to right, #1e293b, #3b82f6, #64748b);
+        }
+
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
+            background-color: var(--bg-color);
+            color: var(--text-color);
             overflow-x: hidden;
+            scroll-behavior: smooth;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
         .glass {
-            background: rgba(30, 41, 59, 0.6);
+            background: var(--glass-bg);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            transition: background 0.3s ease, border 0.3s ease;
         }
         .repo-card:hover {
             transform: translateY(-5px);
@@ -67,54 +94,144 @@
         .animate-fadeIn { animation: fadeIn 0.3s ease-out forwards; }
         .animate-scaleUp { animation: scaleUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
-        /* Typing Effect Cursor */
-        .cursor {
-            display: inline-block;
-            width: 3px;
-            background-color: #60a5fa;
-            margin-left: 2px;
-            animation: blink 0.7s infinite;
+        /* Slide Animation */
+        .slide-container {
+            height: 40px;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
         }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
+        #typing-job {
+            display: block;
+            height: 40px;
+            line-height: 40px;
+            transition: all 0.5s ease-in-out;
+        }
+        .slide-up {
+            animation: slideUpEffect 0.5s ease-in-out forwards;
+        }
+        @keyframes slideUpEffect {
+            0% { transform: translateY(0); opacity: 1; }
+            45% { transform: translateY(-100%); opacity: 0; }
+            55% { transform: translateY(100%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Project Detail Modal Styles (Balanced & Unique) */
+        #project-modal .modal-container {
+            background-color: #ffffff;
+            color: #1e293b;
+            transition: all 0.3s ease;
+        }
+        .light-mode #project-modal .modal-container {
+            background-color: #ffffff;
+        }
+        body:not(.light-mode) #project-modal .modal-container {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .section-title {
+            @apply text-xl font-bold mb-4 mt-8 flex items-center gap-2;
+            color: inherit;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+            padding-bottom: 0.5rem;
+        }
+        .tech-grid-item {
+            @apply border-b border-slate-200 py-3 flex flex-col md:flex-row md:items-center;
+        }
+        body:not(.light-mode) .tech-grid-item {
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+        .tech-label {
+            @apply font-bold w-48;
+            color: #3b82f6;
+        }
+        .tech-value {
+            opacity: 0.9;
+        }
+        .challenge-box {
+            @apply bg-blue-50/50 border-l-4 border-blue-500 p-6 rounded-r-xl my-6;
+        }
+        body:not(.light-mode) .challenge-box {
+            background-color: rgba(59, 130, 246, 0.05);
+        }
+        .challenge-title {
+            @apply font-bold text-blue-600 mb-2;
+        }
+        .solution-title {
+            @apply font-bold text-blue-600 mt-4 mb-2;
+        }
+        .modal-footer-cta {
+            @apply p-10 rounded-3xl text-center my-10;
+            background-color: rgba(59, 130, 246, 0.03);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        /* Swiper Refined (Compact & Centered) */
+        .swiper {
+            width: 100%;
+            max-width: 800px;
+            height: 450px; /* Increased height for better visibility */
+            border-radius: 1.5rem;
+            margin: 2rem auto;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .swiper-slide {
+            @apply flex items-center justify-center bg-slate-50 relative;
+        }
+        body:not(.light-mode) .swiper-slide {
+            background-color: #1e293b;
+        }
+        .swiper-slide img {
+            @apply max-w-full max-h-full object-contain p-8; /* Added more padding */
+        }
+        .image-caption {
+            @apply absolute top-8 left-1/2 -translate-x-1/2 bg-slate-900/80 text-white px-6 py-2 rounded-full text-sm font-medium backdrop-blur-md opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-xl border border-white/10 whitespace-nowrap z-10;
+        }
+        .swiper-slide:hover .image-caption {
+            @apply opacity-100 top-12;
+        }
+        .swiper-button-next, .swiper-button-prev {
+            color: #3b82f6 !important;
+            transform: scale(0.6);
+        }
+        .swiper-pagination-bullet-active {
+            background: #3b82f6 !important;
+        }
+
+        /* Skill Pill Hover */
+        .skill-pill {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .skill-pill:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: scale(1.05);
+            color: #60a5fa;
         }
     </style>
 </head>
 <body class="min-h-screen">
-    <!-- Welcome Modal -->
-    <div id="welcome-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-6 animate-fadeIn">
-        <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
-        <div class="glass max-w-md w-full p-8 rounded-3xl relative z-10 text-center animate-scaleUp shadow-2xl">
-            <div class="mb-6 inline-flex items-center justify-center w-20 h-20 rounded-full bg-blue-500/10 text-blue-400 text-4xl">
-                <i class="fas fa-hand-wave animate-bounce">👋</i>
-            </div>
-            <h2 class="text-3xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
-                Halo Semua!
-            </h2>
-            <p class="text-slate-300 text-lg mb-6 leading-relaxed">
-                Selamat datang di portofolio digital saya. Saya senang Anda berkunjung!
-            </p>
-            <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-slate-700 to-transparent mb-6"></div>
-            <p class="text-slate-400 mb-8">
-                Jelajahi proyek dan karya saya yang diambil langsung dari GitHub.
-            </p>
-            <button id="close-modal" class="w-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold py-4 rounded-2xl transition shadow-lg shadow-blue-500/20 active:scale-95">
-                Mari Mulai!
-            </button>
-        </div>
-    </div>
-
     <!-- Navigation -->
     <nav class="fixed w-full z-50 glass py-4">
         <div class="container mx-auto px-6 flex justify-between items-center">
             <a href="#" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
-                HARISHFA
+                My Portfolio
             </a>
-            <div class="space-x-8">
-                <a href="#about" class="hover:text-blue-400 transition">Tentang</a>
-                <a href="#projects" class="hover:text-blue-400 transition">Proyek</a>
-                <a href="#contact" class="hover:text-blue-400 transition">Kontak</a>
+            <div class="flex items-center space-x-4">
+                <div class="space-x-8 hidden md:block">
+                    <a href="#about" class="hover:text-blue-400 transition">About</a>
+                    <a href="#skills" class="hover:text-blue-400 transition">Skills</a>
+                    <a href="#projects" class="hover:text-blue-400 transition">Projects</a>
+                    <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
+                </div>
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="p-2.5 rounded-xl glass hover:bg-white/10 transition-all text-blue-400 shadow-lg border border-blue-500/20 active:scale-95" title="Toggle Theme">
+                    <i class="fas fa-moon text-xl" id="theme-icon"></i>
+                </button>
             </div>
         </div>
     </nav>
@@ -133,16 +250,21 @@
                     <div class="orbit-icon" style="top: 50%; left: 0; transform: translate(-50%, -50%);"><i class="fas fa-database"></i></div>
                 </div>
                 <div class="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-blue-500/50 shadow-2xl relative z-10">
-                    <img id="avatar" src="https://via.placeholder.com/300" alt="Profile Picture" class="w-full h-full object-cover">
+                    <img id="avatar" src="Assets/Images/Foto Profil.jpg" alt="Harish Falih Agniawan" class="w-full h-full object-cover">
                 </div>
             </div>
 
-            <!-- Typing Job Title -->
-            <div class="mb-4 h-10">
-                <h2 id="typing-job" class="text-2xl md:text-3xl font-bold text-blue-400 inline"></h2><span class="cursor text-2xl md:text-3xl">|</span>
+            <!-- Full Name -->
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r" style="background-image: var(--name-gradient)">
+                Harish Falih Agniawan
+            </h1>
+
+            <!-- Sliding Job Title -->
+            <div class="mb-4 h-10 slide-container">
+                <h2 id="typing-job" class="text-2xl md:text-3xl font-bold text-blue-400"></h2>
             </div>
 
-            <p class="text-slate-300 text-lg md:text-xl max-w-3xl mb-12 leading-relaxed">
+            <p class="text-lg md:text-xl max-w-3xl mb-12 leading-relaxed" style="color: var(--text-muted)">
                 Fresh Graduate in Electrical Engineering (IT Concentration) — Universitas Diponegoro
             </p>
 
@@ -164,108 +286,606 @@
 
             <!-- Action Buttons -->
             <div class="flex flex-wrap gap-4 justify-center">
-                <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-xl font-bold transition flex items-center gap-2 shadow-lg shadow-blue-500/30">
+                <a href="Assets/PDF/Curriculum Vitae(CV)_Harish Falih Agniawan.pdf" download class="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-xl font-bold transition flex items-center gap-2 shadow-lg shadow-blue-500/30">
                     <i class="fas fa-download"></i> Download CV
                 </a>
                 <a id="github-link" href="#" target="_blank" class="glass px-10 py-4 rounded-xl font-bold transition flex items-center gap-2 hover:bg-white/5">
-                    <i class="fab fa-github"></i> GitHub Profil
+                    <i class="fab fa-github"></i> GitHub Profile
                 </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="py-20 bg-slate-900/50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 flex items-center justify-center gap-3">
+                    <i class="fas fa-code text-blue-500 text-3xl"></i> Technical Skills
+                </h2>
+                <div class="h-1.5 w-24 bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                <!-- Frontend -->
+                <div class="glass p-8 rounded-3xl">
+                    <div class="flex items-center gap-3 mb-8 border-b border-slate-700 pb-4">
+                        <i class="fas fa-laptop-code text-blue-400 text-2xl"></i>
+                        <h3 class="text-2xl font-bold">Frontend</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fab fa-html5 text-orange-500"></i> HTML5
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fab fa-css3-alt text-blue-500"></i> CSS3
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fab fa-js text-yellow-400"></i> JavaScript
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fab fa-js text-blue-400"></i> TypeScript
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fab fa-react text-blue-400"></i> React
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fab fa-vuejs text-emerald-400"></i> Vue.js
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-bolt text-yellow-400"></i> Vite
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-wind text-cyan-400"></i> Tailwind CSS
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div class="glass p-8 rounded-3xl">
+                    <div class="flex items-center gap-3 mb-8 border-b border-slate-700 pb-4">
+                        <i class="fas fa-server text-emerald-400 text-2xl"></i>
+                        <h3 class="text-2xl font-bold">Backend</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fab fa-laravel text-red-500"></i> Laravel
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-fire text-orange-500"></i> CodeIgniter
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fab fa-php text-indigo-400"></i> PHP
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fab fa-node-js text-emerald-500"></i> Node.js
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fab fa-python text-blue-400"></i> Python
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-code text-blue-500"></i> Express.js
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database -->
+                <div class="glass p-8 rounded-3xl">
+                    <div class="flex items-center gap-3 mb-8 border-b border-slate-700 pb-4">
+                        <i class="fas fa-database text-purple-400 text-2xl"></i>
+                        <h3 class="text-2xl font-bold">Database</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-database text-blue-500"></i> MySQL
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-database text-indigo-400"></i> PostgreSQL
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-leaf text-green-500"></i> MongoDB
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-bolt text-red-500"></i> Redis
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-server text-slate-400"></i> SQLite
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-fire text-orange-600"></i> Firebase
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fab fa-google text-blue-400"></i> Google Drive API
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Development -->
+                <div class="glass p-8 rounded-3xl">
+                    <div class="flex items-center gap-3 mb-8 border-b border-slate-700 pb-4">
+                        <i class="fas fa-mobile-alt text-blue-400 text-2xl"></i>
+                        <h3 class="text-2xl font-bold">Mobile Development</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fab fa-google text-blue-400"></i> Flutter
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fab fa-js text-blue-300"></i> Dart
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-code text-orange-500"></i> Kotlin
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-exchange-alt text-slate-400"></i> Retrofit2
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-palette text-indigo-400"></i> Material 3
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2 text-xs">
+                            <i class="fas fa-location-arrow text-emerald-400"></i> Play Service Location API
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools & DevOps -->
+                <div class="glass p-8 rounded-3xl">
+                    <div class="flex items-center gap-3 mb-8 border-b border-slate-700 pb-4">
+                        <i class="fas fa-tools text-orange-400 text-2xl"></i>
+                        <h3 class="text-2xl font-bold">Tools & DevOps</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fab fa-git-alt text-orange-600"></i> Git
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fab fa-docker text-blue-500"></i> Docker
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-rocket text-slate-300"></i> Postman
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fab fa-github text-white"></i> GitHub Actions
+                        </div>
+                        <div class="skill-pill glass px-5 py-3 rounded-2xl flex items-center gap-2">
+                            <i class="fas fa-cloud text-blue-300"></i> Google Cloud
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="py-20 bg-slate-900/30">
+    <section id="projects" class="py-20">
         <div class="container mx-auto px-6">
-            <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
-                <div class="text-center md:text-left">
-                    <h2 class="text-3xl font-bold mb-2">Proyek Terbaru</h2>
-                    <div class="h-1 w-20 bg-blue-500 rounded-full mx-auto md:mx-0"></div>
+            <div class="text-center md:text-left mb-16 border-b border-slate-800 pb-8 flex justify-between items-end">
+                <div>
+                    <h2 class="text-4xl font-bold mb-2 flex items-center gap-3">
+                        <i class="fas fa-project-diagram text-blue-500"></i> Featured Projects
+                    </h2>
+                    <p class="text-slate-400">A selection of the best projects I've developed.</p>
                 </div>
-                <a href="https://github.com/harishfa?tab=repositories" target="_blank" class="text-blue-400 hover:underline">Lihat Semua →</a>
+                <a href="https://github.com/harishfa?tab=repositories" target="_blank" class="text-blue-400 hover:text-blue-300 transition font-semibold hidden md:block">
+                    View All on GitHub →
+                </a>
             </div>
             
-            <div id="repos-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div id="repos-container" class="flex flex-col gap-12 max-w-5xl mx-auto">
                 <!-- Skeleton Loading -->
-                <div class="glass p-6 rounded-2xl h-48 animate-pulse"></div>
-                <div class="glass p-6 rounded-2xl h-48 animate-pulse"></div>
-                <div class="glass p-6 rounded-2xl h-48 animate-pulse"></div>
+                <div class="glass p-8 rounded-3xl h-64 animate-pulse"></div>
+                <div class="glass p-8 rounded-3xl h-64 animate-pulse"></div>
+            </div>
+
+            <div class="mt-12 text-center md:hidden">
+                <a href="https://github.com/harishfa?tab=repositories" target="_blank" class="text-blue-400 hover:text-blue-300 transition font-semibold">
+                    View All on GitHub →
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20 px-6">
+    <section id="contact" class="py-20 px-6 bg-slate-900/30">
         <div class="container mx-auto max-w-4xl text-center">
-            <h2 class="text-3xl font-bold mb-8">Mari Terhubung</h2>
+            <h2 class="text-3xl font-bold mb-8">Let's Connect</h2>
             <div class="glass p-10 rounded-3xl">
                 <p class="text-slate-400 mb-10 text-lg">
-                    Tertarik untuk bekerja sama atau sekadar ingin menyapa? Hubungi saya melalui media sosial di bawah ini.
+                    Interested in collaborating or just want to say hi? Contact me through the social media below.
                 </p>
-                <div class="flex justify-center gap-10">
-                    <a id="twitter-link" href="#" target="_blank" class="text-4xl hover:text-blue-400 transition transform hover:scale-110"><i class="fab fa-twitter"></i></a>
-                    <a id="blog-link" href="#" target="_blank" class="text-4xl hover:text-emerald-400 transition transform hover:scale-110"><i class="fas fa-globe"></i></a>
-                    <a id="email-link" href="#" class="text-4xl hover:text-red-400 transition transform hover:scale-110"><i class="fas fa-envelope"></i></a>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <a id="linkedin-link" href="http://www.linkedin.com/in/harishfalih" target="_blank" class="flex items-center justify-center gap-3 glass p-6 rounded-2xl hover:bg-blue-600/20 hover:border-blue-500/50 transition-all group">
+                        <i class="fab fa-linkedin text-3xl text-blue-400 group-hover:scale-110 transition-transform"></i>
+                        <div class="text-left">
+                    <p class="text-xs uppercase tracking-widest" style="color: var(--text-muted)">LinkedIn</p>
+                    <p class="font-bold">Harish Falih</p>
+                </div>
+                    </a>
+                    <a id="whatsapp-link" href="https://wa.me/6289530286635" target="_blank" class="flex items-center justify-center gap-3 glass p-6 rounded-2xl hover:bg-emerald-600/20 hover:border-emerald-500/50 transition-all group">
+                        <i class="fab fa-whatsapp text-3xl text-emerald-400 group-hover:scale-110 transition-transform"></i>
+                        <div class="text-left">
+                            <p class="text-xs uppercase tracking-widest" style="color: var(--text-muted)">WhatsApp</p>
+                            <p class="font-bold">+62 895 3028 6635</p>
+                        </div>
+                    </a>
+                    <a id="email-link" href="mailto:harisfalih@gmail.com" class="flex items-center justify-center gap-3 glass p-6 rounded-2xl hover:bg-red-600/20 hover:border-red-500/50 transition-all group">
+                        <i class="fas fa-envelope text-3xl text-red-400 group-hover:scale-110 transition-transform"></i>
+                        <div class="text-left">
+                            <p class="text-xs uppercase tracking-widest" style="color: var(--text-muted)">Email</p>
+                            <p class="font-bold">harisfalih@gmail.com</p>
+                        </div>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
     <footer class="py-12 text-center text-slate-500 border-t border-slate-800/50">
-        <p>&copy; 2026 Harishfa. Dibuat dengan <i class="fas fa-heart text-red-500 mx-1"></i> dan GitHub API.</p>
+        <p>&copy; 2026 Harishfa. Built with <i class="fas fa-heart text-red-500 mx-1"></i> and GitHub API.</p>
     </footer>
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-0 md:p-6">
+        <div class="absolute inset-0 bg-slate-950/95 backdrop-blur-md" onclick="closeProjectModal()"></div>
+        <div class="modal-container w-full max-w-5xl max-h-full md:max-h-[90vh] overflow-y-auto relative z-10 md:rounded-3xl shadow-2xl animate-scaleUp">
+            
+            <!-- Modal Navbar (Sticky) -->
+            <div class="sticky top-0 z-20 bg-inherit border-b border-slate-200 px-6 py-4 flex justify-between items-center">
+                <button onclick="closeProjectModal()" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-xl text-sm font-bold transition-all">
+                    <i class="fas fa-arrow-left"></i> Back to Portfolio
+                </button>
+                <div class="flex items-center gap-3">
+                    <a id="modal-github-top" href="#" target="_blank" class="text-slate-400 hover:text-blue-500 transition-colors">
+                        <i class="fab fa-github text-2xl"></i>
+                    </a>
+                    <button onclick="closeProjectModal()" class="text-slate-400 hover:text-red-500 transition-colors">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 md:px-16 md:py-12">
+                <div class="text-center mb-12">
+                    <h2 id="modal-title" class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-blue-400">Project Title</h2>
+                    <div class="h-1.5 w-24 bg-blue-500 rounded-full mx-auto"></div>
+                </div>
+
+                <!-- Screenshot Gallery (Moved up & Smaller) -->
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper" id="modal-slider-wrapper">
+                        <!-- Images will be injected here -->
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-12 max-w-4xl mx-auto">
+                    <!-- Summary Section -->
+                    <section>
+                        <h3 class="section-title"><i class="fas fa-align-left text-blue-500"></i> Project Summary</h3>
+                        <p id="modal-summary" class="text-lg leading-relaxed opacity-90"></p>
+                    </section>
+
+                    <!-- Technologies Grid -->
+                    <section>
+                        <h3 class="section-title"><i class="fas fa-layer-group text-blue-500"></i> Technologies Used</h3>
+                        <div id="modal-tech-grid" class="mt-4 px-2">
+                            <!-- Tech items will be injected here -->
+                        </div>
+                    </section>
+
+                    <!-- Challenge & Solution -->
+                    <section>
+                        <h3 class="section-title"><i class="fas fa-lightbulb text-blue-500"></i> Challenge & Solution</h3>
+                        <div class="challenge-box">
+                            <p class="challenge-title">The Challenge</p>
+                            <p id="modal-challenge" class="opacity-90 mb-4"></p>
+                            <p class="solution-title">The Solution</p>
+                            <p id="modal-solution" class="opacity-90"></p>
+                        </div>
+                    </section>
+
+                <!-- Features Section -->
+                <section class="mb-20">
+                    <h3 class="section-title"><i class="fas fa-star text-blue-500"></i> Main Features</h3>
+                    <ul id="modal-features-list" class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 mt-6">
+                        <!-- Features will be injected here -->
+                    </ul>
+                </section>
+
+                <!-- CTA Section -->
+                <div class="modal-footer-cta mt-12">
+                    <h3 class="text-2xl font-bold mb-4">Interested in this project?</h3>
+                    <p class="opacity-70 mb-8">Feel free to check out the source code on my GitHub repository.</p>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <a id="modal-github-btn" href="#" target="_blank" class="flex items-center gap-2 bg-slate-900 text-white px-10 py-4 rounded-2xl font-bold transition-all hover:bg-slate-800 shadow-xl active:scale-95">
+                            <i class="fab fa-github"></i> View on GitHub
+                        </a>
+                        <button onclick="closeProjectModal()" class="bg-white text-slate-700 border border-slate-200 px-10 py-4 rounded-2xl font-bold transition-all hover:bg-slate-50 active:scale-95">
+                            See Other Projects
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Final Footer -->
+                <div class="flex flex-col items-center gap-6 pt-10 border-t border-slate-100">
+                    <div class="flex gap-8">
+                        <a href="https://github.com/harishfa" target="_blank" class="text-slate-400 hover:text-blue-500 transition-colors flex items-center gap-2 text-sm font-bold uppercase tracking-widest">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                        <a href="http://www.linkedin.com/in/harishfalih" target="_blank" class="text-slate-400 hover:text-blue-600 transition-colors flex items-center gap-2 text-sm font-bold uppercase tracking-widest">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
+                        <a href="mailto:harisfalih@gmail.com" class="text-slate-400 hover:text-red-500 transition-colors flex items-center gap-2 text-sm font-bold uppercase tracking-widest">
+                            <i class="fas fa-envelope"></i> Email
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-xs">&copy; 2026 - Created by Harish Falih Agniawan</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script>
         const USERNAME = 'harishfa';
         const JOBS = [
-            'Machine Learning Engineer',
-            'Data Scientist',
             'Frontend Developer',
-            'Electrical Engineer'
+            'Backend Developer',
+            'Software Engineer',
+            'Android Developer',
+            'Mobile Development',
+            'Full Stack Developer',
+            'IT Engineer',
+            'System Analyst',
+            'IT Support'
         ];
 
-        // Typing Effect Logic
+        // Custom Project Data (Global Scope)
+        const customTitles = {
+            'bismillahtashowroom': 'MOBILINDO',
+            'mobile-app': 'KENYANG'
+        };
+
+        const customDescriptions = {
+            'mobile-app': 'Kenyang is a mobile app that aims to reduce food waste and support communities in need by utilizing surplus food from restaurants and bakeries. With Kenyang, users can buy excess food at a discounted price or donate it to those in need, thus helping to create a more sustainable and inclusive food system.'
+        };
+
+        const projectDetails = {
+            'mobile-app': {
+                summary: 'Kenyang is a mobile app that aims to reduce food waste and support communities in need by utilizing surplus food from restaurants and bakeries. With Kenyang, users can buy excess food at a discounted price or donate it to those in need, thus helping to create a more sustainable and inclusive food system.',
+                technologies: {
+                    'Frontend': 'Flutter, Dart, Material 3',
+                    'Backend': 'Node.js, Express.js',
+                    'Database': 'Firebase, Google Drive API',
+                    'Mobile API': 'Google Play Service Location API',
+                    'Tools': 'Retrofit2, Docker'
+                },
+                challenge: 'The primary challenge was to create a seamless connection between food providers (restaurants/bakeries) and users while ensuring real-time data updates for food availability and location tracking.',
+                solution: 'Implemented a robust real-time database using Firebase and integrated Google Location APIs to provide users with accurate nearby food options. The UI was built with Material 3 for a modern and intuitive user experience.',
+                features: [
+                    'Real-time Food Surplus Tracking',
+                    'Interactive Map for Nearby Donations',
+                    'Secure Transaction & Donation System',
+                    'Push Notifications for New Availability',
+                    'User Profile & Impact Dashboard'
+                ]
+            },
+            'bismillahtashowroom': {
+                summary: 'Mobilindo is a premium car showroom management system designed to streamline inventory tracking and sales operations for high-end automotive businesses.',
+                technologies: {
+                    'Frontend': 'Vue.js, Vite, Tailwind CSS',
+                    'Backend': 'Laravel, PHP',
+                    'Database': 'MySQL, Redis',
+                    'DevOps': 'Docker, GitHub Actions'
+                },
+                challenge: 'Managing a large inventory of vehicles with complex specifications and high-resolution media while maintaining fast page loads and smooth user interaction.',
+                solution: 'Developed a high-performance SPA using Vue.js and Vite, supported by a Laravel backend with Redis caching to ensure lightning-fast data retrieval and a responsive administrative dashboard.',
+                features: [
+                    'Advanced Car Inventory Management',
+                    'Real-time Showroom Availability',
+                    'Integrated Sales Analytics Dashboard',
+                    'High-resolution Image Gallery',
+                    'Customer Relationship Management (CRM)'
+                ]
+            },
+            'default': {
+                summary: 'A high-performance digital solution built with modern web technologies, focusing on scalability and exceptional user experience.',
+                technologies: {
+                    'Frontend': 'React/Vue, Tailwind CSS',
+                    'Backend': 'Node.js/Laravel',
+                    'Database': 'PostgreSQL/MySQL',
+                    'Cloud': 'Firebase/AWS'
+                },
+                challenge: 'Creating a scalable architecture that handles complex data interactions while remaining intuitive for the end user.',
+                solution: 'Implemented a modular component-based architecture with robust state management and optimized API integrations for maximum efficiency.',
+                features: [
+                    'Modern UI with Responsive Design',
+                    'Optimized Performance & Clean Code',
+                    'Integrated with GitHub REST API',
+                    'Secure User Authentication',
+                    'Cross-platform Compatibility'
+                ]
+            }
+        };
+
+        const customImages = {
+            'bismillahtashowroom': [
+                'Assets/Project/1_mobilindo/Dashboard Admin.png',
+                'Assets/Project/1_mobilindo/Dashboard Eksekutif.png',
+                'Assets/Project/1_mobilindo/Halaman Katalog Mobil.png',
+                'Assets/Project/1_mobilindo/Detail Mobil.png',
+                'Assets/Project/1_mobilindo/Halaman Pemesanan Mobil.png',
+                'Assets/Project/1_mobilindo/Booking Test Drive.png',
+                'Assets/Project/1_mobilindo/Simulasi Kredit.png',
+                'Assets/Project/1_mobilindo/Chatbot.png',
+                'Assets/Project/1_mobilindo/Halaman Berita.png',
+                'Assets/Project/1_mobilindo/Arsitektur.png'
+            ],
+            'mobile-app': [
+                'Assets/Project/2_kenyang/Halaman Utama.png',
+                'Assets/Project/2_kenyang/Halaman Kategori.png',
+                'Assets/Project/2_kenyang/Halaman Pemesanan.png',
+                'Assets/Project/2_kenyang/Halaman Detail Pesanan.png',
+                'Assets/Project/2_kenyang/Halaman Detail Pesanan Diterima.png',
+                'Assets/Project/2_kenyang/Halaman Pengambilan Foto.png',
+                'Assets/Project/2_kenyang/Halaman Hasil Analisis Foto.png',
+                'Assets/Project/2_kenyang/Halaman Riwayat Pemesanan.png',
+                'Assets/Project/2_kenyang/Halaman Login.png'
+            ]
+        };
+
+        const customFeatures = {
+            'bismillahtashowroom': [
+                'Advanced Car Inventory Management',
+                'Real-time Showroom Availability',
+                'Integrated Sales Analytics Dashboard'
+            ],
+            'mobile-app': [
+                'Buy surplus food to reduce waste and save money',
+                'Donate surplus food ',
+                'Verify food freshness use Machine Learning'
+            ],
+            'default': [
+                'Modern UI with Responsive Design',
+                'Optimized Performance & Clean Code',
+                'Integrated with GitHub REST API'
+            ]
+        };
+
+        // Slide Effect Logic
         let jobIdx = 0;
-        let charIdx = 0;
-        let isDeleting = false;
-        const typingSpeed = 100;
-        const deletingSpeed = 50;
-        const waitBeforeDelete = 2000;
+        const jobElement = document.getElementById('typing-job');
 
-        function type() {
-            const currentJob = JOBS[jobIdx];
-            const typingElement = document.getElementById('typing-job');
+        function slideNext() {
+            jobElement.classList.remove('slide-up');
+            // Trigger reflow
+            void jobElement.offsetWidth;
             
-            if (isDeleting) {
-                typingElement.textContent = currentJob.substring(0, charIdx - 1);
-                charIdx--;
-            } else {
-                typingElement.textContent = currentJob.substring(0, charIdx + 1);
-                charIdx++;
-            }
-
-            if (!isDeleting && charIdx === currentJob.length) {
-                isDeleting = true;
-                setTimeout(type, waitBeforeDelete);
-            } else if (isDeleting && charIdx === 0) {
-                isDeleting = false;
+            jobElement.classList.add('slide-up');
+            
+            // Update text half-way through the animation
+            setTimeout(() => {
                 jobIdx = (jobIdx + 1) % JOBS.length;
-                setTimeout(type, 500);
-            } else {
-                setTimeout(type, isDeleting ? deletingSpeed : typingSpeed);
-            }
+                jobElement.textContent = JOBS[jobIdx];
+            }, 250);
         }
 
-        // Modal Logic
-        const modal = document.getElementById('welcome-modal');
-        const closeBtn = document.getElementById('close-modal');
+        // Initialize with first job
+        jobElement.textContent = JOBS[0];
+        setInterval(slideNext, 3000);
 
-        closeBtn.addEventListener('click', () => {
-            modal.classList.add('opacity-0', 'transition-opacity', 'duration-300', 'pointer-events-none');
-            setTimeout(() => {
-                modal.remove();
-            }, 300);
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const body = document.body;
+
+        // Check for saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            body.classList.add('light-mode');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            const isLight = body.classList.contains('light-mode');
+            
+            // Update icon
+            if (isLight) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'light');
+            } else {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'dark');
+            }
         });
+
+        // Project Modal Functions
+        let swiperInstance = null;
+
+        async function openProjectModal(repoName) {
+            const modal = document.getElementById('project-modal');
+            const title = document.getElementById('modal-title');
+            const summary = document.getElementById('modal-summary');
+            const techGrid = document.getElementById('modal-tech-grid');
+            const challenge = document.getElementById('modal-challenge');
+            const solution = document.getElementById('modal-solution');
+            const featuresList = document.getElementById('modal-features-list');
+            const sliderWrapper = document.getElementById('modal-slider-wrapper');
+            const githubBtn = document.getElementById('modal-github-btn');
+            const githubTop = document.getElementById('modal-github-top');
+
+            const repoKey = repoName.toLowerCase();
+            const details = projectDetails[repoKey] || projectDetails['default'];
+
+            // Show modal and loading state
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            // Set Titles & Summary
+            const customTitle = customTitles[repoKey] || repoName.replace(/-/g, ' ').toUpperCase();
+            title.textContent = customTitle;
+            summary.textContent = details.summary;
+            challenge.textContent = details.challenge;
+            solution.textContent = details.solution;
+
+            // Set Technologies Grid
+            techGrid.innerHTML = Object.entries(details.technologies).map(([label, value]) => `
+                <div class="tech-grid-item">
+                    <span class="tech-label">${label}:</span>
+                    <span class="tech-value">${value}</span>
+                </div>
+            `).join('');
+
+            // Set Features List
+            featuresList.innerHTML = details.features.map(f => `
+                <li class="flex items-start gap-3">
+                    <i class="fas fa-check text-blue-500 mt-1"></i>
+                    <span>${f}</span>
+                </li>
+            `).join('');
+
+            // Initialize/Reset Slider
+            const localImages = customImages[repoKey];
+            if (localImages && localImages.length > 0) {
+                sliderWrapper.innerHTML = localImages.map(img => {
+                    // Extract filename without extension for caption
+                    const filename = img.split('/').pop().split('.').shift();
+                    return `
+                        <div class="swiper-slide flex flex-col items-center justify-center bg-slate-100 group">
+                            <img src="${img}" class="rounded-xl object-contain w-full h-full p-4">
+                            <div class="image-caption">${filename}</div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                sliderWrapper.innerHTML = `
+                    <div class="swiper-slide flex items-center justify-center bg-slate-800">
+                        <img src="https://opengraph.githubassets.com/1/${USERNAME}/${repoName}" class="rounded-xl">
+                        <div class="image-caption">Project Preview</div>
+                    </div>
+                `;
+            }
+            
+            if (swiperInstance) swiperInstance.destroy();
+            swiperInstance = new Swiper(".mySwiper", {
+                pagination: { el: ".swiper-pagination", clickable: true },
+                navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+            });
+
+            // Set GitHub Links
+            const ghUrl = `https://github.com/${USERNAME}/${repoName}`;
+            githubBtn.href = ghUrl;
+            githubTop.href = ghUrl;
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
 
         async function fetchGitHubData() {
             try {
@@ -274,56 +894,109 @@
                 const profile = await profileRes.json();
 
                 // Update Profile UI
-                document.getElementById('avatar').src = profile.avatar_url;
                 document.getElementById('stats-projects').textContent = profile.public_repos;
                 document.getElementById('github-link').href = profile.html_url;
 
-                if (profile.twitter_username) {
-                    document.getElementById('twitter-link').href = `https://twitter.com/${profile.twitter_username}`;
-                } else {
-                    document.getElementById('twitter-link').classList.add('hidden');
-                }
-
-                if (profile.blog) {
-                    document.getElementById('blog-link').href = profile.blog.startsWith('http') ? profile.blog : `https://${profile.blog}`;
-                } else {
-                    document.getElementById('blog-link').classList.add('hidden');
-                }
-
-                if (profile.email) {
-                    document.getElementById('email-link').href = `mailto:${profile.email}`;
-                } else {
-                    document.getElementById('email-link').classList.add('hidden');
-                }
-
                 // Fetch Repos
-                const reposRes = await fetch(`https://api.github.com/users/${USERNAME}/repos?sort=updated&per_page=6`);
-                const repos = await reposRes.json();
+                const reposRes = await fetch(`https://api.github.com/users/${USERNAME}/repos?sort=updated&per_page=30`, {
+                    headers: {
+                        'Accept': 'application/vnd.github.mercy-preview+json' // Required for topics
+                    }
+                });
+                let repos = await reposRes.json();
+
+                // Filter out the github.io repo
+                repos = repos.filter(repo => repo.name.toLowerCase() !== `${USERNAME}.github.io`.toLowerCase());
+
+                // Custom sorting: bismillahtashowroom first, then mobile-app, then the rest
+                const featuredNames = ['bismillahtashowroom', 'mobile-app'];
+                
+                let sortedRepos = [];
+                
+                // Add featured repos in specific order
+                featuredNames.forEach(name => {
+                    const found = repos.find(r => r.name.toLowerCase() === name.toLowerCase());
+                    if (found) {
+                        const lowName = name.toLowerCase();
+                        // Apply custom title if exists
+                        found.display_name = customTitles[lowName] || found.name.replace(/-/g, ' ').toUpperCase();
+                        // Apply custom description if exists
+                        found.display_description = customDescriptions[lowName] || found.description || 'Open-source project developed with a focus on performance and scalability.';
+                        // Apply custom features if exists
+                        found.display_features = customFeatures[lowName] || customFeatures['default'];
+                        
+                        sortedRepos.push(found);
+                    }
+                });
+
+                // Add remaining repos
+                repos.forEach(repo => {
+                    if (!featuredNames.includes(repo.name.toLowerCase())) {
+                        const lowName = repo.name.toLowerCase();
+                        repo.display_name = repo.name.replace(/-/g, ' ').toUpperCase();
+                        repo.display_description = customDescriptions[lowName] || repo.description || 'Open-source project developed with a focus on performance and scalability.';
+                        repo.display_features = customFeatures[lowName] || customFeatures['default'];
+                        sortedRepos.push(repo);
+                    }
+                });
+
+                // Take top 4 or 5 projects to keep it clean
+                repos = sortedRepos.slice(0, 5);
 
                 const reposContainer = document.getElementById('repos-container');
                 reposContainer.innerHTML = '';
 
                 repos.forEach(repo => {
                     const card = `
-                        <div class="glass p-6 rounded-2xl repo-card flex flex-col justify-between h-full">
-                            <div>
-                                <div class="flex items-center gap-2 mb-3">
-                                    <i class="fas fa-book text-blue-400"></i>
-                                    <h3 class="font-bold text-lg truncate">${repo.name}</h3>
+                        <div class="glass overflow-hidden rounded-3xl repo-card group transition-all duration-500 hover:border-blue-500/30">
+                            <div class="flex flex-col md:flex-row h-full">
+                                <!-- Project Preview (Left) -->
+                                <div class="md:w-2/5 relative overflow-hidden bg-slate-800 flex items-center justify-center p-8">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-blue-600/10 to-transparent z-0"></div>
+                                    <img src="https://opengraph.githubassets.com/1/${USERNAME}/${repo.name}" 
+                                         alt="${repo.name}" 
+                                         class="w-full h-auto rounded-xl shadow-2xl z-10 transform group-hover:scale-105 transition-transform duration-500">
                                 </div>
-                                <p class="text-slate-400 text-sm line-clamp-2 mb-4">
-                                    ${repo.description || 'Tidak ada deskripsi.'}
-                                </p>
-                            </div>
-                            <div class="flex justify-between items-center mt-4">
-                                <div class="flex gap-4 text-xs text-slate-500">
-                                    <span><i class="fas fa-star text-yellow-500 mr-1"></i> ${repo.stargazers_count}</span>
-                                    <span><i class="fas fa-code-branch text-blue-500 mr-1"></i> ${repo.forks_count}</span>
-                                    ${repo.language ? `<span><i class="fas fa-circle text-emerald-500 mr-1 text-[8px]"></i> ${repo.language}</span>` : ''}
+                                
+                                <!-- Project Info (Right) -->
+                                <div class="md:w-3/5 p-8 md:p-10 flex flex-col">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <h3 class="text-2xl font-bold text-blue-400 group-hover:text-blue-300 transition-colors">
+                                            ${repo.display_name}
+                                        </h3>
+                                        <div class="flex gap-3">
+                                            <span><i class="fas fa-star text-yellow-500"></i> ${repo.stargazers_count}</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <p class="mb-6 leading-relaxed" style="color: var(--text-muted)">
+                                        ${repo.display_description}
+                                    </p>
+                                    
+                                    <!-- Features (Customizable) -->
+                                    <ul class="space-y-2 mb-8 text-sm text-slate-400">
+                                        ${repo.display_features.map(feature => `
+                                            <li class="flex items-center gap-2">
+                                                <i class="fas fa-check-circle text-blue-500"></i> 
+                                                ${feature}
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                    
+                                    <div class="flex flex-wrap gap-2 mb-8">
+                                        ${repo.topics && repo.topics.length > 0 
+                                            ? repo.topics.map(topic => `<span class="bg-blue-500/10 text-blue-400 px-3 py-1 rounded-full text-xs font-semibold border border-blue-500/20">${topic}</span>`).join('')
+                                            : `<span class="bg-blue-500/10 text-blue-400 px-3 py-1 rounded-full text-xs font-semibold border border-blue-500/20">${repo.language || 'Project'}</span>`
+                                        }
+                                        <span class="bg-slate-700/50 text-slate-300 px-3 py-1 rounded-full text-xs font-semibold">GitHub Repo</span>
+                                    </div>
+                                    
+                                    <div class="mt-auto">
+                                        <button onclick="openProjectModal('${repo.name}')" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-xl font-bold transition-all shadow-lg shadow-blue-500/20 active:scale-95">
+                                            <i class="fas fa-info-circle"></i> View Project Details
+                                        </button>
+                                    </div>
                                 </div>
-                                <a href="${repo.html_url}" target="_blank" class="text-blue-400 hover:text-blue-300 transition">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
                             </div>
                         </div>
                     `;
@@ -337,7 +1010,6 @@
 
         // Initialize
         fetchGitHubData();
-        type();
     </script>
 </body>
 </html>
